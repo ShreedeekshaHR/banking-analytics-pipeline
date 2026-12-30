@@ -27,7 +27,7 @@ Relationships: client -> disp -> account -> loan / order / trans; card -> disp; 
 End-to-end analytics pipeline on the Berka Czech bank dataset (PKDD'99, anonymized):
 raw files -> Snowflake -> dbt (staging, marts, tests) -> Tableau Public dashboard.
 
-**Live dashboard:** PASTE-YOUR-TABLEAU-LINK-HERE
+**Live dashboard:** /Users/shreedeekshahr/Documents/GitHub/banking-analytics-pipeline/docs
 
 ![Dashboard](docs/dashboard.png)
 
