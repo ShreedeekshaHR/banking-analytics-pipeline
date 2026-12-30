@@ -20,3 +20,23 @@ Relationships: client -> disp -> account -> loan / order / trans; card -> disp; 
 - Dates are stored as numbers like 930101 (YYMMDD) and need converting
 - `district` columns are named A1..A16 and need renaming
 - `client.birth_number` encodes both birth date and gender
+
+
+# Banking Analytics Pipeline
+
+End-to-end analytics pipeline on the Berka Czech bank dataset (PKDD'99, anonymized):
+raw files -> Snowflake -> dbt (staging, marts, tests) -> Tableau Public dashboard.
+
+**Live dashboard:** PASTE-YOUR-TABLEAU-LINK-HERE
+
+![Dashboard](docs/dashboard.png)
+
+## Pipeline
+1. `load_to_snowflake.py` loads 8 raw tables (1M+ transactions) into Snowflake `RAW`
+2. dbt staging models clean names and dates, decode gender and birth date, and translate Czech labels
+3. 29 dbt tests (unique keys, not null, valid relationships, accepted values) all pass
+4. dbt marts: `mart_account_summary` and `mart_monthly_account_activity`
+5. `export_marts.py` exports the marts to CSV for the Tableau Public dashboard
+
+## Stack
+Python, pandas, Snowflake, dbt-core, Tableau Public, GitHub
